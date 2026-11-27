@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Attendance — AttendOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb--amber"></div>
+    <div class="orb orb--ink"></div>
+  </div>
+
+  <div class="shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navigation">
+      <div class="brand">
+        <div class="brand__badge" aria-hidden="true">A</div>
+        <div>
+          <div class="brand__title">AttendOS</div>
+          <div class="brand__sub">Attendance Workspace</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist" aria-orientation="vertical">
+        <button class="nav__btn is-active" data-view="overview" role="tab" aria-selected="true">
+          <span>Overview</span>
+        </button>
+        <button class="nav__btn" data-view="subjects" role="tab" aria-selected="false">
+          <span>Subjects</span>
+          <span class="nav__count" id="nav-count">0</span>
+        </button>
+        <button class="nav__btn" data-view="history" role="tab" aria-selected="false">
+          <span>History</span>
+        </button>
+        <button class="nav__btn" data-view="settings" role="tab" aria-selected="false">
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <button class="theme-btn" id="theme-toggle-desktop" type="button">
+        <span id="theme-text-desktop">Dark Theme</span>
+      </button>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="mobile-top">
+      <div class="brand">
+        <div class="brand__badge" aria-hidden="true">A</div>
+        <span class="brand__title">AttendOS</span>
+      </div>
+      <div class="mobile-top__actions">
+        <button class="icon-btn" id="theme-toggle-mobile" type="button" aria-label="Toggle theme">◐</button>
+        <button class="btn btn--primary btn--sm" data-action="open-modal" type="button">+ Add</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <p class="page-kicker" id="today-label">Academic Workspace</p>
+          <h1 class="page-title">Your Attendance</h1>
+          <p class="page-subtitle">Stay on track. Know exactly where you stand.</p>
+        </div>
+        <button class="btn btn--primary desktop-add-btn" data-action="open-modal" type="button">
+          + Add Subject
+        </button>
+      </header>
+
+      <!-- Overview View -->
+      <section class="view is-active" id="view-overview">
+        <div class="bento" id="bento-summary"></div>
+
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Subjects</h2>
+            <p class="sec-desc">Update classes quickly with Present or Absent</p>
+          </div>
+          <div class="pills" id="overview-pills">
+            <button class="pill is-active" data-filter="all" type="button">All</button>
+            <button class="pill" data-filter="attention" type="button">Needs Attention</button>
+            <button class="pill" data-filter="healthy" type="button">Healthy</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="overview-cards"></div>
+      </section>
+
+      <!-- Subjects View -->
+      <section class="view" id="view-subjects" hidden>
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">All Subjects</h2>
+            <p class="sec-desc">Inspect thresholds, credits, and skip/recovery margins</p>
+          </div>
+          <select class="select" id="sort-select" aria-label="Sort subjects">
+            <option value="priority">Sort: Attention Priority</option>
+            <option value="lowest">Sort: Lowest %</option>
+            <option value="highest">Sort: Highest %</option>
+            <option value="name">Sort: Name (A–Z)</option>
+          </select>
+        </div>
+        <div class="cards-grid" id="all-cards"></div>
+      </section>
+
+      <!-- History View -->
+      <section class="view" id="view-history" hidden>
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Attendance History</h2>
+            <p class="sec-desc">Chronological log of recorded sessions</p>
+          </div>
+          <div class="filters-row">
+            <select class="select" id="history-subject" aria-label="Filter by subject">
+              <option value="all">All Subjects</option>
+            </select>
+            <select class="select" id="history-status" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="present">Present</option>
+              <option value="absent">Absent</option>
+            </select>
+          </div>
+        </div>
+        <div class="history-box" id="history-list"></div>
+      </section>
+
+      <!-- Settings View -->
+      <section class="view" id="view-settings" hidden>
+        <div class="settings-grid">
+          <div class="panel">
+            <h3 class="panel__title">Default Required Attendance</h3>
+            <p class="panel__desc">Applied automatically when adding a new subject.</p>
+            <div class="row-gap">
+              <input class="input input--sm font-mono" id="default-req-input" type="number" min="1" max="100" value="75" />
+              <button class="btn btn--secondary" id="save-default-btn" type="button">Save</button>
+            </div>
+          </div>
+
+          <div class="panel panel--danger">
+            <h3 class="panel__title">Reset Attendance Data</h3>
+            <p class="panel__desc">Permanently removes all subjects and history from this browser.</p>
+            <div class="row-gap">
+              <button class="btn btn--danger-outline" id="reset-btn" type="button">Clear All Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <button class="mobile-nav__btn is-active" data-view="overview" type="button">Overview</button>
+      <button class="mobile-nav__btn" data-view="subjects" type="button">Subjects</button>
+      <button class="mobile-nav__btn" data-view="history" type="button">History</button>
+      <button class="mobile-nav__btn" data-view="settings" type="button">Settings</button>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Subject Modal -->
+  <div class="modal-bg" id="subject-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal">
+      <div class="modal__head">
+        <div>
+          <h2 class="modal__title" id="modal-heading">Add Subject</h2>
+          <p class="modal__sub">Set subject details, session type, and target attendance.</p>
+        </div>
+        <button class="icon-btn" data-action="close-modal" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="subject-form" novalidate>
+        <input type="hidden" id="sub-id" />
+
+        <div class="field">
+          <label class="label" for="sub-name">Subject Name *</label>
+          <input class="input" id="sub-name" type="text" placeholder="e.g., Operating Systems" required />
+          <span class="err" id="err-name"></span>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label class="label" for="sub-code">Subject Code</label>
+            <input class="input font-mono" id="sub-code" type="text" placeholder="e.g., CS-301" />
+          </div>
+          <div class="field">
+            <label class="label" for="sub-credits">Credits</label>
+            <input class="input font-mono" id="sub-credits" type="number" min="0" max="30" step="0.5" placeholder="e.g., 4" />
+            <span class="err" id="err-credits"></span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label class="label" for="sub-type">Session Type</label>
+            <select class="input" id="sub-type">
+              <option value="Lecture">Lecture</option>
+              <option value="Practical">Practical</option>
+              <option value="Tutorial">Tutorial</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="sub-req">Required % *</label>
+            <input class="input font-mono" id="sub-req" type="number" min="1" max="100" value="75" required />
+            <span class="err" id="err-req"></span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label class="label" for="sub-conducted">Classes Conducted</label>
+            <input class="input font-mono" id="sub-conducted" type="number" min="0" max="999" value="0" />
+            <span class="err" id="err-conducted"></span>
+          </div>
+          <div class="field">
+            <label class="label" for="sub-attended">Classes Attended</label>
+            <input class="input font-mono" id="sub-attended" type="number" min="0" max="999" value="0" />
+            <span class="err" id="err-attended"></span>
+          </div>
+        </div>
+
+        <div class="modal__foot">
+          <button class="btn btn--danger-ghost is-hidden" id="delete-sub-btn" type="button">Delete</button>
+          <div class="row-gap ml-auto">
+            <button class="btn btn--secondary" data-action="close-modal" type="button">Cancel</button>
+            <button class="btn btn--primary" type="submit">Save Subject</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Dialog -->
+  <div class="modal-bg" id="confirm-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal modal--sm">
+      <h3 class="modal__title" id="confirm-title">Confirm</h3>
+      <p class="modal__sub" id="confirm-msg"></p>
+      <div class="modal__foot">
+        <div class="row-gap ml-auto">
+          <button class="btn btn--secondary" id="confirm-cancel" type="button">Cancel</button>
+          <button class="btn btn--danger" id="confirm-ok" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
